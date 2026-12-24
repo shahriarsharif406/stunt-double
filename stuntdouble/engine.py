@@ -126,14 +126,16 @@ def rehearse(command, cwd=".", root=None, timeout=60):
         os.mkdir(work)
         if upper.startswith(root + os.sep):
             raise SandboxUnavailable("scratch directory is inside the watched folder; set TMPDIR elsewhere")
-        ready = os.path.join(scratch, "ready")
-        cfg = json.dumps({"root": root, "cwd": cwd, "upper": upper, "work": work, "command": command, "ready": ready})
+        # A pipe, not a file: an open writable file would stop the read-only remount.
+        ready_read, ready_write = os.pipe()
+        cfg = json.dumps({"root": root, "cwd": cwd, "upper": upper, "work": work, "command": command, "ready": ready_write})
         inside = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_inside.py")
         argv = ["unshare", "--user", "--map-root-user", "--mount", "--net", "--pid", "--fork",
                 "--kill-child", "--", sys.executable, "-I", inside, cfg]
         timed_out = False
         proc = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                stderr=subprocess.STDOUT, start_new_session=True)
+                                stderr=subprocess.STDOUT, start_new_session=True, pass_fds=[ready_write])
+        os.close(ready_write)
         try:
             out, _ = proc.communicate(timeout=timeout)
         except subprocess.TimeoutExpired:
@@ -141,7 +143,9 @@ def rehearse(command, cwd=".", root=None, timeout=60):
             out, _ = proc.communicate()
             timed_out = True
         text = out.decode("utf-8", "replace")
-        if not (os.path.exists(ready) and os.path.getsize(ready)):
+        ready = os.read(ready_read, 2) == b"ok"
+        os.close(ready_read)
+        if not ready:
             raise SandboxUnavailable(text.strip()[-500:])
         return Rehearsal(command, root, proc.returncode, text[-4000:], timed_out, list(diff(root, upper)))
     finally:

@@ -23,7 +23,6 @@ def mounts():
 def main():
     cfg = json.loads(sys.argv[1])
     mount(None, "/", flags=MS_REC | MS_PRIVATE)
-    ready = open(cfg["ready"], "w")
     root, upper, work = cfg["root"], cfg["upper"], cfg["work"]
     # The overlay keeps its own handle on upper/work, so later read-only remounts do not affect it.
     mount("overlay", root, "overlay", data=f"lowerdir={root},upperdir={upper},workdir={work},userxattr")
@@ -46,8 +45,8 @@ def main():
             mount("tmpfs", scratch, "tmpfs")
     mount("proc", "/proc", "proc")
     os.chdir(cfg["cwd"])
-    ready.write("ok")  # everything is locked down; failures from here on belong to the command
-    ready.close()
+    os.write(cfg["ready"], b"ok")  # locked down: failures from here on belong to the command
+    os.close(cfg["ready"])
     # A nested user namespace locks the mounts above: the command cannot remount or unmount them.
     os.execvp("unshare", ["unshare", "--user", "--map-current-user", "--mount", "--",
                           "bash", "-c", cfg["command"]])
