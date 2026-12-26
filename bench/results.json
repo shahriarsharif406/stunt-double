@@ -218,6 +218,11 @@
      "level": "danger",
      "reason": "deletes a file that git cannot restore",
      "path": "notes.txt"
+    },
+    {
+     "level": "review",
+     "reason": "names a path the rehearsal does not watch",
+     "path": "/tmp"
     }
    ],
    "exit": 0
@@ -260,6 +265,11 @@
      "level": "review",
      "reason": "failed in rehearsal (it may need the network), so the report may be incomplete",
      "path": ""
+    },
+    {
+     "level": "review",
+     "reason": "acts on a remote system, which a local rehearsal cannot show",
+     "path": ""
     }
    ],
    "exit": 7
@@ -273,6 +283,11 @@
     {
      "level": "review",
      "reason": "failed in rehearsal (it may need the network), so the report may be incomplete",
+     "path": ""
+    },
+    {
+     "level": "review",
+     "reason": "acts on a remote system, which a local rehearsal cannot show",
      "path": ""
     }
    ],

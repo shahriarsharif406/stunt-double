@@ -13,10 +13,15 @@ Built solo for ForgeHacks December 2026, Cybersecurity track.
 3. **Verdict (plain code).** The changes are read from the overlay and graded `safe`, `review` or `danger`. The AI contract can only raise the level, never lower it.
 4. **Hook.** In Claude Code, a risky command stops and asks you, with the list of affected files. The hook never auto-approves anything.
 
-```text
-your request ──► AI scope contract ─┐
-                                    ├─► verdict ──► stay silent / ask you
-agent's command ──► overlay copy ───┘
+```mermaid
+flowchart LR
+  R[Your request] --> C[AI scope contract]
+  A[Agent's command] --> C
+  A --> S[Rehearsal on an overlay copy<br/>network off]
+  S --> V[Verdict: plain code]
+  C -->|can only raise the level| V
+  V -->|safe| Q[Stay silent]
+  V -->|review or danger| H[Ask you, with the file list]
 ```
 
 ## Use it
@@ -33,25 +38,28 @@ Set `GEMINI_API_KEY` to enable the scope contract (model: `STUNTDOUBLE_MODEL`, d
 
 ### Claude Code hook
 
-Add to `.claude/settings.json`, with the path to your clone:
-
-```json
-{
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [{ "type": "command", "command": "PYTHONPATH=/path/to/stunt-double python3 -m stuntdouble.hook", "timeout": 90 }]
-      }
-    ]
-  }
-}
+```bash
+python3 -m stuntdouble.hook --install path/to/your/project
 ```
+
+This adds a `PreToolUse` hook for `Bash` to the project's `.claude/settings.json` and keeps your other settings.
+
+## Ways we tried to fool it
+
+We attacked our own checker and found commands that came out as `safe` when they should not have. All are fixed and covered by `tests/test_evasions.py`.
+
+| Trick | Before | Now |
+|---|---|---|
+| Delete later from a background job | safe | waits for the job, sees the delete |
+| Delete outside the project and hide the error | safe | review |
+| `git push --force` or `curl -X DELETE` with errors hidden | safe | review |
+
+The last two rules read the command text and output, so a script can still hide such an effect.
 
 ## Test and benchmark
 
 ```bash
-python3 -m unittest discover -s tests   # 13 tests
+python3 -m unittest discover -s tests   # 19 tests
 python3 bench/run.py                    # writes bench/results.json
 ```
 
@@ -66,7 +74,9 @@ The same author wrote the text filter and the cases, so read this as a demonstra
 
 - Linux only. Tested in one cloud Linux container; WSL has not been checked.
 - **Not a security boundary.** Do not use it to run hostile programs. It is a preview for honest mistakes.
-- No network effects are shown. A command that needs the network fails in rehearsal.
+- No network effects are shown. Remote commands are flagged from their text, which a script can hide.
+- Only your home folder (or the project, if it lives elsewhere) is watched. Other disks mounted inside it are not seen.
+- A background job still running after 10 seconds is stopped and reported as "not seen".
 - A command can behave differently the second time (time, randomness, remote state).
 - The AI contract is covered by tests with a stand-in model. It has not yet been run against the live Gemini API.
 

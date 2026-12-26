@@ -1,5 +1,5 @@
 """Claude Code PreToolUse hook: rehearse Bash commands and put the real effect in the approval prompt."""
-import json, sys
+import json, os, shlex, sys
 from .contract import draft, enforce
 from .engine import rehearse
 from .verdict import judge
@@ -51,7 +51,28 @@ def respond(event):
     return ask("\n".join(lines))
 
 
+def install(project):
+    """Add the hook to a project's .claude/settings.json, keeping what is already there."""
+    path = os.path.join(project, ".claude", "settings.json")
+    settings = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            settings = json.load(fh)  # a broken file raises here, before anything is written
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    command = f"PYTHONPATH={shlex.quote(here)} python3 -m stuntdouble.hook"
+    entries = settings.setdefault("hooks", {}).setdefault("PreToolUse", [])
+    if not any(h.get("command") == command for e in entries for h in e.get("hooks", [])):
+        entries.append({"matcher": "Bash", "hooks": [{"type": "command", "command": command, "timeout": 90}]})
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(settings, fh, indent=2)
+    return path
+
+
 def main():
+    if sys.argv[1:2] == ["--install"]:
+        print("Hook added to", install(sys.argv[2] if len(sys.argv) > 2 else "."))
+        return
     out = respond(json.load(sys.stdin))
     if out:
         print(json.dumps(out))

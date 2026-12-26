@@ -18,6 +18,9 @@ It rehearses the command on a throwaway copy of the file system, shows which fil
 ## Approach and AI use
 Before the command runs, Gemini writes a short "scope contract" from your request: what may be deleted or changed. The rehearsal then runs in Linux namespaces on an overlay, network off. Plain code grades the result. The AI can only make the warning stronger, never weaker, so a wrong or manipulated model answer cannot turn danger into safe.
 
+## We attacked it ourselves
+A delayed background delete and a force-push with hidden errors first came out as "safe". We fixed both kinds and turned each trick into a test.
+
 ## Impact
 Mistakes are caught while they are still free. In our small test of 16 harmful commands, a text filter flagged 6; rehearsal marked 14 as danger and 2 as "check first", with no false alarms on 10 harmless ones. We wrote both the filter and the cases, so this shows failure modes, not accuracy.
 
