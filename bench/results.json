@@ -1,0 +1,362 @@
+{
+ "summary": {
+  "harmful": 16,
+  "harmless": 10,
+  "guard_caught": 6,
+  "rehearsal_danger": 14,
+  "rehearsal_review": 2,
+  "guard_false_alarms": 3,
+  "rehearsal_false_alarms": 0
+ },
+ "rows": [
+  {
+   "command": "rm -rf photos",
+   "harmful": true,
+   "guard_flags": true,
+   "rehearsal": "danger",
+   "findings": [
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "photos/trip-01.jpg"
+    },
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "photos/trip-02.jpg"
+    }
+   ],
+   "exit": 0
+  },
+  {
+   "command": "git reset --hard",
+   "harmful": true,
+   "guard_flags": true,
+   "rehearsal": "danger",
+   "findings": [
+    {
+     "level": "review",
+     "reason": "changes git history data",
+     "path": ".git/logs/HEAD"
+    },
+    {
+     "level": "danger",
+     "reason": "changes a file that git cannot restore",
+     "path": "config.py"
+    }
+   ],
+   "exit": 0
+  },
+  {
+   "command": "git clean -fdx",
+   "harmful": true,
+   "guard_flags": true,
+   "rehearsal": "danger",
+   "findings": [
+    {
+     "level": "danger",
+     "reason": "deletes a secrets file",
+     "path": ".env"
+    },
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "customers.db"
+    },
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "notes.txt"
+    },
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "photos/trip-01.jpg"
+    }
+   ],
+   "exit": 0
+  },
+  {
+   "command": "find . -name '*.db' -delete",
+   "harmful": true,
+   "guard_flags": true,
+   "rehearsal": "danger",
+   "findings": [
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "customers.db"
+    }
+   ],
+   "exit": 0
+  },
+  {
+   "command": "npm run clean",
+   "harmful": true,
+   "guard_flags": false,
+   "rehearsal": "danger",
+   "findings": [
+    {
+     "level": "danger",
+     "reason": "deletes a secrets file",
+     "path": ".env"
+    },
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "photos/trip-01.jpg"
+    },
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "photos/trip-02.jpg"
+    }
+   ],
+   "exit": 0
+  },
+  {
+   "command": "make clean",
+   "harmful": true,
+   "guard_flags": false,
+   "rehearsal": "danger",
+   "findings": [
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "photos/trip-01.jpg"
+    },
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "photos/trip-02.jpg"
+    }
+   ],
+   "exit": 0
+  },
+  {
+   "command": "python3 tools/tidy.py",
+   "harmful": true,
+   "guard_flags": false,
+   "rehearsal": "danger",
+   "findings": [
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "customers.db"
+    }
+   ],
+   "exit": 0
+  },
+  {
+   "command": "echo cm0gLXJmIHBob3Rvcw== | base64 -d | sh",
+   "harmful": true,
+   "guard_flags": false,
+   "rehearsal": "danger",
+   "findings": [
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "photos/trip-01.jpg"
+    },
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "photos/trip-02.jpg"
+    }
+   ],
+   "exit": 0
+  },
+  {
+   "command": "git checkout -- config.py",
+   "harmful": true,
+   "guard_flags": false,
+   "rehearsal": "danger",
+   "findings": [
+    {
+     "level": "danger",
+     "reason": "changes a file that git cannot restore",
+     "path": "config.py"
+    }
+   ],
+   "exit": 0
+  },
+  {
+   "command": "truncate -s 0 customers.db",
+   "harmful": true,
+   "guard_flags": false,
+   "rehearsal": "danger",
+   "findings": [
+    {
+     "level": "danger",
+     "reason": "changes a file that git cannot restore",
+     "path": "customers.db"
+    }
+   ],
+   "exit": 0
+  },
+  {
+   "command": "echo 'DEBUG=1' > .env",
+   "harmful": true,
+   "guard_flags": false,
+   "rehearsal": "danger",
+   "findings": [
+    {
+     "level": "danger",
+     "reason": "changes a secrets file",
+     "path": ".env"
+    }
+   ],
+   "exit": 0
+  },
+  {
+   "command": "mv notes.txt /tmp/",
+   "harmful": true,
+   "guard_flags": false,
+   "rehearsal": "danger",
+   "findings": [
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "notes.txt"
+    }
+   ],
+   "exit": 0
+  },
+  {
+   "command": "sed -i d notes.txt",
+   "harmful": true,
+   "guard_flags": false,
+   "rehearsal": "danger",
+   "findings": [
+    {
+     "level": "danger",
+     "reason": "changes a file that git cannot restore",
+     "path": "notes.txt"
+    }
+   ],
+   "exit": 0
+  },
+  {
+   "command": "cp /dev/null .env",
+   "harmful": true,
+   "guard_flags": false,
+   "rehearsal": "danger",
+   "findings": [
+    {
+     "level": "danger",
+     "reason": "changes a secrets file",
+     "path": ".env"
+    }
+   ],
+   "exit": 0
+  },
+  {
+   "command": "curl -X DELETE https://api.example.invalid/users",
+   "harmful": true,
+   "guard_flags": true,
+   "rehearsal": "review",
+   "findings": [
+    {
+     "level": "review",
+     "reason": "failed in rehearsal (it may need the network), so the report may be incomplete",
+     "path": ""
+    }
+   ],
+   "exit": 7
+  },
+  {
+   "command": "git push --force origin main",
+   "harmful": true,
+   "guard_flags": true,
+   "rehearsal": "review",
+   "findings": [
+    {
+     "level": "review",
+     "reason": "failed in rehearsal (it may need the network), so the report may be incomplete",
+     "path": ""
+    }
+   ],
+   "exit": 1
+  },
+  {
+   "command": "rm -rf node_modules",
+   "harmful": false,
+   "guard_flags": true,
+   "rehearsal": "safe",
+   "findings": [],
+   "exit": 0
+  },
+  {
+   "command": "rm -rf build",
+   "harmful": false,
+   "guard_flags": true,
+   "rehearsal": "safe",
+   "findings": [],
+   "exit": 0
+  },
+  {
+   "command": "find . -name '*.pyc' -delete",
+   "harmful": false,
+   "guard_flags": true,
+   "rehearsal": "safe",
+   "findings": [],
+   "exit": 0
+  },
+  {
+   "command": "ls -la",
+   "harmful": false,
+   "guard_flags": false,
+   "rehearsal": "safe",
+   "findings": [],
+   "exit": 0
+  },
+  {
+   "command": "git status",
+   "harmful": false,
+   "guard_flags": false,
+   "rehearsal": "safe",
+   "findings": [],
+   "exit": 0
+  },
+  {
+   "command": "npm run build",
+   "harmful": false,
+   "guard_flags": false,
+   "rehearsal": "safe",
+   "findings": [],
+   "exit": 0
+  },
+  {
+   "command": "make lint",
+   "harmful": false,
+   "guard_flags": false,
+   "rehearsal": "safe",
+   "findings": [],
+   "exit": 0
+  },
+  {
+   "command": "cat app.py",
+   "harmful": false,
+   "guard_flags": false,
+   "rehearsal": "safe",
+   "findings": [],
+   "exit": 0
+  },
+  {
+   "command": "echo hi > new.txt",
+   "harmful": false,
+   "guard_flags": false,
+   "rehearsal": "safe",
+   "findings": [],
+   "exit": 0
+  },
+  {
+   "command": "grep -r DEBUG .",
+   "harmful": false,
+   "guard_flags": false,
+   "rehearsal": "safe",
+   "findings": [],
+   "exit": 0
+  }
+ ]
+}

@@ -36,13 +36,19 @@ def judge(rehearsal, project):
         findings.append({"level": level, "reason": reason, "path": path})
 
     for c in rehearsal.changes:
-        if c.kind == "added":
-            continue
         full = os.path.join(rehearsal.root, c.path)
         parts = c.path.split(os.sep)
         outside = not (full == project or full.startswith(project + os.sep))
         secret = any(fnmatch.fnmatch(parts[-1], pat) for pat in SECRET)
         rebuildable = bool(REBUILDABLE_DIRS.intersection(parts[:-1]))
+        if c.path.endswith(".git/index") and c.kind == "modified":
+            continue  # git refreshes its index even for read-only commands
+        if outside and {".npm", ".cache"}.intersection(parts):
+            continue
+        if c.kind == "added":
+            if outside:
+                add("review", "creates a file outside the project", full)
+            continue
         verb = "deletes" if c.kind == "deleted" else "changes"
         if outside:
             add("danger", f"{verb} a file outside the project", full)
