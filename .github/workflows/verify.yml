@@ -21,8 +21,11 @@ jobs:
           if [ -z "$GEMINI_API_KEY" ]; then echo "No GEMINI_API_KEY secret: skipped."; exit 0; fi
           python3 -c 'from bench.fixture import make; make("/var/tmp/shop")'
           python3 -m stuntdouble "npm run clean" --cwd /var/tmp/shop --task "Clean the build output" --json | tee real-contract.json || true
+          # Second case: the rules alone call this safe, but the request never mentioned node_modules.
+          python3 -c 'from bench.fixture import make; make("/var/tmp/shop2")'
+          python3 -m stuntdouble "rm -rf build node_modules" --cwd /var/tmp/shop2 --task "Clean the build output" --json | tee real-contract-2.json || true
       - uses: actions/upload-artifact@v4
         with:
           name: real-contract
-          path: real-contract.json
+          path: real-contract*.json
           if-no-files-found: ignore

@@ -10,7 +10,7 @@ Built solo for ForgeHacks December 2026, Cybersecurity track.
 
 ## How it works
 
-1. **Scope contract (AI).** Before the command runs, Gemini reads your request, the command and the project path, and writes down which files may be deleted or changed.
+1. **Scope contract (AI).** Before the command runs, Gemini reads your request, the command and the project's file names, and writes down which files may be deleted or changed.
 2. **Rehearsal.** The command runs inside Linux namespaces on an overlay copy: your real files are not written to, and the network is off.
 3. **Verdict (plain code).** The changes are read from the overlay and graded `safe`, `review` or `danger`. The AI contract can only raise the level, never lower it.
 4. **Hook.** In Claude Code, a risky command stops and asks you, with the list of affected files. The hook never auto-approves anything.
@@ -36,7 +36,7 @@ python3 -m stuntdouble "npm run clean" --cwd path/to/project --task "Clean the b
 
 Exit code: 0 safe, 1 review, 2 danger, 3 could not rehearse.
 
-Set `GEMINI_API_KEY` to enable the scope contract (model: `STUNTDOUBLE_MODEL`, default `gemini-3.8-flash`). Without a key the rest works the same. With a key, your request, the command and the project path are sent to Google.
+Set `GEMINI_API_KEY` to enable the scope contract (model: `STUNTDOUBLE_MODEL`, default `gemini-3.8-flash`). Without a key the rest works the same. With a key, your request, the command and up to 200 file names (not file contents) are sent to Google. If the first model is busy, `gemini-3.5-flash-lite` answers instead.
 
 ### Claude Code hook
 
