@@ -141,7 +141,7 @@ function pose(t) {
 }
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
-  renderer.setPixelRatio(film ? 1 : Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false);
   camera.aspect = w / h; camera.updateProjectionMatrix();
 }
 
