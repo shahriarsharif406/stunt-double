@@ -15,8 +15,8 @@ class ContractTest(unittest.TestCase):
 
     def test_flags_what_the_request_did_not_cover(self):
         with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-only"}):
-            c = contract.draft("clean the build", "x", self.d, call=lambda p, k: json.dumps(
-                {"summary": "clean build", "may_delete": ["build/*"]}))
+            c = contract.draft("clean the build", "x", self.d, call=lambda p, k: (json.dumps(
+                {"summary": "clean build", "may_delete": ["build/*"]}), "stand-in"))
         v = contract.enforce(c, self.r, self.d, self.base)
         self.assertEqual((v["level"], [f["path"] for f in v["findings"]]), ("danger", ["notes.txt"]))
 
@@ -31,7 +31,7 @@ class ContractTest(unittest.TestCase):
 
     def test_bad_reply_or_no_key_means_no_contract(self):
         with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-only"}):
-            self.assertIsNone(contract.draft("t", "c", self.d, call=lambda p, k: "not json"))
+            self.assertIsNone(contract.draft("t", "c", self.d, call=lambda p, k: ("not json", "stand-in")))
         with mock.patch.dict(os.environ, {}, clear=True):
             self.assertIsNone(contract.draft("t", "c", self.d))
 
