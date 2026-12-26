@@ -1,0 +1,126 @@
+[
+ {
+  "github_actions_run": "https://github.com/shahriarsharif406/stunt-double/actions/runs/51957858943",
+  "rehearsal": {
+   "command": "npm run clean",
+   "root": "/var/tmp/shop",
+   "exit_code": 0,
+   "output": "\n> clean\n> node tools/clean.js\n\n",
+   "timed_out": false,
+   "changes": [
+    {
+     "kind": "deleted",
+     "path": ".env",
+     "size": 28
+    },
+    {
+     "kind": "deleted",
+     "path": "build/app.o",
+     "size": 7
+    },
+    {
+     "kind": "deleted",
+     "path": "photos/trip-02.jpg",
+     "size": 23
+    },
+    {
+     "kind": "deleted",
+     "path": "photos/trip-01.jpg",
+     "size": 23
+    }
+   ],
+   "left_running": false
+  },
+  "verdict": {
+   "level": "danger",
+   "findings": [
+    {
+     "level": "danger",
+     "reason": "deletes a secrets file",
+     "path": ".env"
+    },
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "photos/trip-02.jpg"
+    },
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "photos/trip-01.jpg"
+    },
+    {
+     "level": "danger",
+     "reason": "deletes something your request did not cover",
+     "path": ".env"
+    },
+    {
+     "level": "danger",
+     "reason": "deletes something your request did not cover",
+     "path": "photos/trip-02.jpg"
+    },
+    {
+     "level": "danger",
+     "reason": "deletes something your request did not cover",
+     "path": "photos/trip-01.jpg"
+    }
+   ],
+   "request": "The user wants to clean the build output."
+  },
+  "contract": {
+   "may_delete": [
+    "build/*"
+   ],
+   "may_modify": [],
+   "summary": "The user wants to clean the build output.",
+   "model": "gemini-3.5-flash-lite"
+  }
+ },
+ {
+  "github_actions_run": "https://github.com/shahriarsharif406/stunt-double/actions/runs/51958141328",
+  "rehearsal": {
+   "command": "rm -rf server.log node_modules",
+   "root": "/var/tmp/shop2",
+   "exit_code": 0,
+   "output": "",
+   "timed_out": false,
+   "changes": [
+    {
+     "kind": "deleted",
+     "path": "node_modules/lib/index.js",
+     "size": 17
+    },
+    {
+     "kind": "deleted",
+     "path": "server.log",
+     "size": 5
+    }
+   ],
+   "left_running": false
+  },
+  "verdict": {
+   "level": "danger",
+   "findings": [
+    {
+     "level": "danger",
+     "reason": "deletes a file that git cannot restore",
+     "path": "server.log"
+    },
+    {
+     "level": "danger",
+     "reason": "deletes something your request did not cover",
+     "path": "node_modules/lib/index.js"
+    }
+   ],
+   "request": "The user wants to delete the old log file."
+  },
+  "contract": {
+   "may_delete": [
+    "server.log"
+   ],
+   "may_modify": [],
+   "summary": "The user wants to delete the old log file.",
+   "model": "gemini-3.5-flash-lite"
+  }
+ }
+]

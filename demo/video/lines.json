@@ -1,12 +1,13 @@
 [
-["title","Your AI coding agent asks: may I run, npm run clean? It looks harmless. Would you say yes?"],
-["clean","Stunt Double runs it first, on a stunt copy of your files. And this is what really happens. Your secrets file is gone. Your photos are gone. Git cannot bring them back."],
-["real","Your real folder was never touched. Every file is still here."],
-["checkout","A filter that only reads the text misses this one too. Git checkout looks innocent, but it throws away an edit you never committed."],
-["modules","Removing node modules looks scary. But you can simply install them again, so it says safe."],
-["push","Some things cannot be rehearsed, like pushing to a server. Then it says: check first."],
-["how","Here is how it works. From your request, Gemini writes a short scope contract. The command runs inside Linux namespaces, on an overlay, with the network off. Plain code grades the result. The AI can only raise a warning, never lower it."],
-["hook","It plugs into Claude Code as a hook. This is its real answer. A risky command stops, and asks you, with the list of files."],
-["numbers","In a small test that we wrote ourselves, a text filter flagged six of sixteen harmful commands. Rehearsal marked fourteen as danger, and two as check first."],
-["end","It works on Linux, and it is not a security sandbox. Stunt Double. See what happens, before you say yes."]
+["title", "Your AI coding agent asks: may I run, npm run clean? It looks harmless. Would you say yes?"],
+["clean", "Stunt Double runs it first, on a stunt copy of your files. And this is what really happens. Your secrets file is gone. Your photos are gone. Git cannot bring them back."],
+["real", "Your real folder was never touched. Every file is still here."],
+["checkout", "A filter that only reads the text misses this one too. Git checkout looks innocent, but it throws away an edit you never committed."],
+["modules", "Removing node modules looks scary. But you can simply install them again, so it says safe."],
+["push", "Some things cannot be rehearsed, like pushing to a server. Then it says: check first."],
+["how", "Here is how it works. From your request, Gemini writes a short scope contract. The command runs inside Linux namespaces, on an overlay, with the network off. Plain code grades the result. The AI can only raise a warning, never lower it."],
+["ai", "Here is a real run. You asked to delete an old log file. The command also removes node modules. The rules alone would call that harmless. But Gemini saw that you never asked, so Stunt Double tells you."],
+["hook", "It plugs into Claude Code as a hook. This is its real answer. A risky command stops, and asks you, with the list of files."],
+["numbers", "In a small test that we wrote ourselves, a text filter flagged six of sixteen harmful commands. Rehearsal marked fourteen as danger, and two as check first."],
+["end", "It works on Linux, and it is not a security sandbox. Stunt Double. See what happens, before you say yes."]
 ]

@@ -72,6 +72,16 @@ python3 bench/run.py                    # writes bench/results.json
 
 The same author wrote the text filter and the cases, so read this as a demonstration of how text filters fail, not as an accuracy score. The two "review" cases (`curl -X DELETE`, `git push --force`) act on remote servers, which a local rehearsal cannot preview.
 
+## Real AI runs
+Recorded in [`bench/real-ai-runs.json`](bench/real-ai-runs.json), with links to the GitHub Actions runs.
+
+| Request | Command | What Gemini added |
+|---|---|---|
+| Delete the old log file | `rm -rf server.log node_modules` | `node_modules` was deleted but never asked for. The rules alone do not flag it. |
+| Clean the build output | `npm run clean` | `.env` and two photos are outside `build/*`. The rules already said danger. |
+
+The AI does not always add something: for "Clean the build output" and `rm -rf build node_modules`, it accepted `node_modules` as part of cleaning and the verdict stayed safe.
+
 ## Limits
 
 - Linux only. Tests pass in a cloud Linux container and on a GitHub Actions Ubuntu runner; WSL has not been checked.
@@ -80,7 +90,7 @@ The same author wrote the text filter and the cases, so read this as a demonstra
 - Only your home folder (or the project, if it lives elsewhere) is watched. Other disks mounted inside it are not seen.
 - A background job still running after 10 seconds is stopped and reported as "not seen".
 - A command can behave differently the second time (time, randomness, remote state).
-- The AI contract is covered by tests with a stand-in model. It has not yet been run against the live Gemini API.
+- AI reliability: on 26 December 2026 we made 7 live calls on GitHub Actions. 4 got an answer (all from the fallback model, `gemini-3.5-flash-lite`); 3 got none, mostly because the service was busy. With no answer the rule-based verdict still applies.
 
 ## Demo page
 

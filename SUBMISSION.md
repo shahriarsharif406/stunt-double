@@ -22,6 +22,8 @@ It rehearses the command on a throwaway copy of the file system, shows which fil
 ## Approach and AI use
 Before the command runs, Gemini writes a short "scope contract" from your request: what may be deleted or changed. The rehearsal then runs in Linux namespaces on an overlay, network off. Plain code grades the result. The AI can only make the warning stronger, never weaker, so a wrong or manipulated model answer cannot turn danger into safe.
 
+**A real run:** we asked to "delete the old log file". The command also removed `node_modules`. The rules alone treat that as harmless, because it can be reinstalled. Gemini's contract allowed only `server.log`, so StuntDouble reported that something was deleted that nobody asked for. Both recorded runs are in `bench/real-ai-runs.json`.
+
 ## We attacked it ourselves
 A delayed background delete and a force-push with hidden errors first came out as "safe". We fixed both kinds and turned each trick into a test.
 
@@ -29,7 +31,7 @@ A delayed background delete and a force-push with hidden errors first came out a
 Mistakes are caught while they are still free. In our small test of 16 harmful commands, a text filter flagged 6; rehearsal marked 14 as danger and 2 as "check first", with no false alarms on 10 harmless ones. We wrote both the filter and the cases, so this shows failure modes, not accuracy.
 
 ## Limits
-Linux only; not a sandbox for hostile programs; no network effects; the AI step is tested with a stand-in model and not yet against the live API.
+Linux only; not a sandbox for hostile programs; no network effects; the AI step depends on a live service: in 7 live calls on 26 December, 4 got an answer and 3 did not, and then only the rule-based verdict applied.
 
 ## Built during the event
 All of it. Claude (Anthropic) was used to write code and text.
