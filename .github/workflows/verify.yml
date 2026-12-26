@@ -1,0 +1,28 @@
+# Runs the tests on a clean Linux machine. With a GEMINI_API_KEY repository secret it also
+# runs one rehearsal with a real AI scope contract and saves the output as an artifact.
+name: verify
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Allow unprivileged user namespaces (needed on Ubuntu 24.04 runners)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - run: python3 -m unittest discover -s tests -v
+      - name: Benchmark
+        run: python3 bench/run.py
+      - name: One rehearsal with a real AI contract
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "No GEMINI_API_KEY secret: skipped."; exit 0; fi
+          python3 -c 'from bench.fixture import make; make("/var/tmp/shop")'
+          python3 -m stuntdouble "npm run clean" --cwd /var/tmp/shop --task "Clean the build output" --json | tee real-contract.json || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-contract
+          path: real-contract.json
+          if-no-files-found: ignore

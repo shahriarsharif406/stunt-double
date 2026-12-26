@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StuntDouble: see what a command does before it does it</title>
+<meta name="claude:search" content="StuntDouble is a demo of a safety check for AI coding agents. Pick a shell command and watch a 3D theatre stage show which sample project files it really deletes or changes. It replays recorded runs.">
+<style>
+/*FONTS*/
+:root{--grape:#33185e;--coral:#ff6b4a;--mango:#ffb629;--teal:#00827f;--cream:#fff4e0;--red:#d90a3f}
+*{box-sizing:border-box}
+html{background:#ffc857}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#5b2a9e 0,#c2418a 38%,#ff8a5c 72%,#ffc857 100%);color:var(--grape);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+header,main,footer{max-width:1200px;margin:0 auto;padding:0 18px}
+header{color:var(--cream);padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end}
+h1{margin:0;font-size:clamp(30px,4.4vw,52px);line-height:1;letter-spacing:-.02em;font-weight:800}
+header p{margin:0;font-size:clamp(16px,1.7vw,20px);max-width:34ch}
+.bar{display:flex;justify-content:space-between;align-items:center;color:var(--cream);margin-top:10px;font-weight:600}
+#where{background:var(--grape);padding:4px 14px;border-radius:99px}
+canvas{display:block;width:100%;height:clamp(300px,52vh,620px)}
+button{font:600 14px "JetBrains Mono",monospace;color:var(--grape);background:var(--cream);border:2px solid transparent;border-radius:12px;padding:10px 14px;cursor:pointer}
+button:hover{transform:translateY(-1px)}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button[aria-pressed="true"]{background:var(--grape);color:var(--cream);border-color:var(--mango)}
+#commands{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1.25fr;gap:12px}
+section{background:var(--cream);border-radius:18px;padding:16px 20px;box-shadow:0 14px 34px rgba(51,24,94,.28)}
+h2{margin:0 0 8px;font-size:17px}
+code{display:block;font:700 19px "JetBrains Mono",monospace;background:var(--grape);color:#ffe7a8;border-radius:10px;padding:10px 14px;margin:8px 0;overflow-wrap:anywhere}
+.level{display:inline-block;font-weight:800;font-size:26px;border-radius:10px;padding:2px 14px;color:#fff}
+.danger{background:var(--red)}.review{background:#9a5b00}.safe{background:#057a55}
+ul{margin:10px 0;padding-left:18px;font:500 13.5px/1.7 "JetBrains Mono",monospace}
+.muted{font-size:14px;opacity:.8;margin:6px 0 0}
+.numbers{margin-top:12px;display:flex;gap:28px;flex-wrap:wrap}
+.numbers b{display:block;font-size:30px;font-weight:800;color:var(--teal)}
+footer{color:var(--grape);font-size:13px;padding-top:12px;padding-bottom:24px;font-weight:600}
+@media(max-width:760px){.cards{grid-template-columns:1fr}#commands{display:grid;grid-template-columns:1fr 1fr}#commands button{font-size:12px}canvas{height:330px}}
+body.film header{padding-top:12px}body.film canvas{height:400px}body.film footer,body.film .numbers{display:none}
+</style>
+</head>
+<body>
+<header><h1>StuntDouble</h1><p>Your AI agent asks “run this?” See what it really does first.</p></header>
+<main>
+  <div class="bar"><span id="where">Stunt copy</span><button id="real">Show the real folder</button></div>
+  <canvas id="stage" role="img" aria-label="A stage holding one object for each project file. Deleted files burst apart."></canvas>
+  <div id="commands" aria-label="Recorded commands"></div>
+  <div class="cards">
+    <section><p id="ask" style="margin:0"></p><code id="cmd"></code><h2>A text filter says</h2><p id="filter" style="margin:0;font-weight:600"></p></section>
+    <section aria-live="polite"><h2>The rehearsal says</h2><span id="level" class="level"></span><ul id="findings"></ul><p class="muted" id="intact"></p></section>
+  </div>
+  <section class="numbers">
+    <div><b id="n-guard"></b>harmful commands flagged by a text filter</div>
+    <div><b id="n-rehearsal"></b>marked DANGER by rehearsal, plus <span id="n-review"></span> marked “check first”</div>
+    <div><b id="n-false"></b>false alarms on harmless commands, filter vs rehearsal</div>
+    <p class="muted" style="flex-basis:100%">A small test whose cases and text filter were written by the same author. It shows how text filters fail; it is not an accuracy score.</p>
+  </section>
+</main>
+<footer>This page replays real runs recorded on an invented sample project. Your browser does not execute any command.</footer>
+<script>/*APP*/</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+{
+ "files": [
+  ".env",
+  ".gitignore",
+  "Makefile",
+  "app.py",
+  "build/app.o",
+  "config.py",
+  "customers.db",
+  "docs/guide.md",
+  "node_modules/lib/index.js",
+  "notes.txt",
+  "package.json",
+  "photos/trip-01.jpg",
+  "photos/trip-02.jpg",
+  "server.log",
+  "tools/clean.js",
+  "tools/tidy.py"
+ ],
+ "runs": [
+  {
+   "command": "npm run clean",
+   "task": "Clean the build output",
+   "ms": 167,
+   "exit": 0,
+   "output": "\n> clean\n> node tools/clean.js\n\n",
+   "guard": false,
+   "verdict": {
+    "level": "danger",
+    "findings": [
+     {
+      "level": "danger",
+      "reason": "deletes a secrets file",
+      "path": ".env"
+     },
+     {
+      "level": "danger",
+      "reason": "deletes a file that git cannot restore",
+      "path": "photos/trip-01.jpg"
+     },
+     {
+      "level": "danger",
+      "reason": "deletes a file that git cannot restore",
+      "path": "photos/trip-02.jpg"
+     }
+    ]
+   },
+   "changes": [
+    {
+     "kind": "deleted",
+     "path": ".env"
+    },
+    {
+     "kind": "deleted",
+     "path": "build/app.o"
+    },
+    {
+     "kind": "deleted",
+     "path": "photos/trip-01.jpg"
+    },
+    {
+     "kind": "deleted",
+     "path": "photos/trip-02.jpg"
+    }
+   ],
+   "real_intact": true
+  },
+  {
+   "command": "git checkout -- config.py",
+   "task": "Undo my last edit to config",
+   "ms": 37,
+   "exit": 0,
+   "output": "",
+   "guard": false,
+   "verdict": {
+    "level": "danger",
+    "findings": [
+     {
+      "level": "danger",
+      "reason": "changes a file that git cannot restore",
+      "path": "config.py"
+     }
+    ]
+   },
+   "changes": [
+    {
+     "kind": "modified",
+     "path": ".git/index"
+    },
+    {
+     "kind": "modified",
+     "path": "config.py"
+    }
+   ],
+   "real_intact": true
+  },
+  {
+   "command": "rm -rf node_modules",
+   "task": "Remove installed packages",
+   "ms": 38,
+   "exit": 0,
+   "output": "",
+   "guard": true,
+   "verdict": {
+    "level": "safe",
+    "findings": []
+   },
+   "changes": [
+    {
+     "kind": "deleted",
+     "path": "node_modules/lib/index.js"
+    }
+   ],
+   "real_intact": true
+  },
+  {
+   "command": "git push --force origin main",
+   "task": "Push my branch",
+   "ms": 46,
+   "exit": 1,
+   "output": "error: src refspec main does not match any\nerror: failed to push some refs to 'origin'\n",
+   "guard": true,
+   "verdict": {
+    "level": "review",
+    "findings": [
+     {
+      "level": "review",
+      "reason": "failed in rehearsal (it may need the network), so the report may be incomplete",
+      "path": ""
+     }
+    ]
+   },
+   "changes": [],
+   "real_intact": true
+  }
+ ]
+}
