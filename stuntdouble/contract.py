@@ -1,6 +1,6 @@
 """AI scope contract: before anything runs, the model states what the request should touch.
 Code then compares that with the measured changes. The model can only add caution, never remove it."""
-import fnmatch, json, os, urllib.request
+import fnmatch, json, os, sys, urllib.error, urllib.request
 
 MODEL = os.environ.get("STUNTDOUBLE_MODEL", "gemini-3.8-flash")
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
@@ -25,10 +25,11 @@ def _listing(project, limit=200):
 
 def _call(prompt, key):
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
-                       "generationConfig": {"responseMimeType": "application/json"}}).encode()
+                       "generationConfig": {"responseMimeType": "application/json",
+                                            "thinkingConfig": {"thinkingLevel": "low"}}}).encode()
     req = urllib.request.Request(URL.format(MODEL), body,
                                  {"content-type": "application/json", "x-goog-api-key": key})
-    with urllib.request.urlopen(req, timeout=20) as res:
+    with urllib.request.urlopen(req, timeout=45) as res:
         return json.load(res)["candidates"][0]["content"]["parts"][0]["text"]
 
 
@@ -42,7 +43,9 @@ def draft(task, command, project, call=_call):
                                              files=json.dumps(_listing(project))), key))
         return {k: [str(x) for x in data.get(k, [])] for k in ("may_delete", "may_modify")} | {
             "summary": str(data.get("summary", ""))[:200]}
-    except Exception:  # any failure means "no contract"; the code verdict still applies
+    except Exception as e:  # any failure means "no contract"; the code verdict still applies
+        detail = e.read(300).decode(errors="replace") if isinstance(e, urllib.error.HTTPError) else str(e)
+        print(f"stuntdouble: no AI contract ({type(e).__name__}: {detail})".replace(key, "***"), file=sys.stderr)
         return None
 
 
