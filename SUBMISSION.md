@@ -6,6 +6,10 @@
 
 **Track:** Cybersecurity
 
+**Code:** https://github.com/shahriarsharif406/stunt-double
+
+**Live demo:** https://shahriarsharif406.github.io/stunt-double/
+
 ## The problem
 AI coding agents ask permission to run shell commands. The person sees only the command text. `npm run clean` looks safe, but the script behind it can delete secrets and photos that git cannot restore. People approve because they cannot know.
 
