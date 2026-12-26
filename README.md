@@ -4,7 +4,7 @@
 
 `npm run clean` looks harmless. In our sample project it also deletes `.env` and the photos folder, which git cannot bring back. A filter that reads the command text cannot see that. StuntDouble runs the command on a throwaway copy of the file system and reports what actually happened.
 
-**[Live demo](https://shahriarsharif406.github.io/stunt-double/)** (replays recorded runs; your browser executes nothing)
+**[Live demo](https://shahriarsharif406.github.io/stunt-double/)** (replays recorded runs; your browser executes nothing) · **[Video](https://youtu.be/ECNVbE4XfRI)**
 
 Built solo for ForgeHacks December 2026, Cybersecurity track.
 
